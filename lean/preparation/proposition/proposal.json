@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Within the LGI-violating region, this quantity attains its maximum, log2(8/3) ≃ 1.415 bits, at ωτ = π/3 and 5π/3.",
+      "id": "equalRotationTwoTimeEntropy",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ θ : ℝ, tt_modelTwoGuess θ = (1 + max |Real.cos θ| |Real.cos (2*θ)|)/4 ∧\n    tt_modelTwoEntropy θ = 1 - Real.log (tt_modelTwoCosMax θ)/Real.log 2) ∧\n  (∀ θ : ℝ, 0 < 2*Real.cos θ*(1-Real.cos θ) →\n    tt_modelTwoEntropy θ ≤ Real.log (8/3)/Real.log 2 ∧\n    (tt_modelTwoEntropy θ = Real.log (8/3)/Real.log 2 ↔ Real.cos θ = 1/2)) ∧\n  (∀ θ : ℝ, 0 ≤ θ → θ ≤ 2*Real.pi →\n    (tt_modelTwoEntropy θ = Real.log (8/3)/Real.log 2 ∧ 0 < 2*Real.cos θ*(1-Real.cos θ) ↔\n      θ = Real.pi/3 ∨ θ = 5*Real.pi/3))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9aaa532c33e6e6cca3031d6671686a2c25041825",
+  "reading": {
+    "en": {
+      "contribution": "Independent complete Lean proof. Compute pair maxima by an explicit sign choice. The maximum of c and the absolute value of twice c squared minus one, for zero less than c less than one, is at least one half, with equality exactly at one half. Logarithm monotonicity gives the claimed maximum.",
+      "credit": "Nath, Saha, Home and Sinha give the earlier tight two-time bound and Carli, Melegari and Solinas compare it with their three-time scheme. The CSD Lean4 prior work has correlations and the LGI value. The present independent proof computes the maximum of the twelve probabilities and proves the sharp scalar minimum and all equality angles.",
+      "motivation": "The source gives the actual model entropy and its sharp maximum over the LGI-certifying range. This explicitly compares all three probability tables, gives every equality angle and specializes the earlier protocol bound to the exact equal-rotation model.",
+      "statement": "For every real angle $\\theta$, let $P_2$ be the maximum over every outcome and all three two-measurement protocols. Then $P_2=(1+\\max\\{|\\cos\\theta|,|\\cos(2\\theta)|\\})/4$ and $H^{(2)}_\\infty=1-\\log_2\\max\\{\\cos^2(\\theta/2),\\sin^2(\\theta/2),\\cos^2\\theta,\\sin^2\\theta\\}$. Whenever $2\\cos\\theta(1-\\cos\\theta)>0$, the entropy is at most $\\log_2(8/3)$ with equality if and only if $\\cos\\theta=1/2$. In one full period the positive-violation equality angles are exactly $\\pi/3,5\\pi/3$.",
+      "title": "Exact equal-rotation two-time min-entropy and maximizers"
+    },
+    "zh": {
+      "contribution": "独立 Lean 证明三种双测量全部概率的最大值、熵公式和最优取等角。",
+      "credit": "保留原论文、Nath 等先前模型及已有 Lean 相关定理的署名。",
+      "motivation": "核验原文等间隔旋转模型及两种协议比较。",
+      "statement": "对任意实角 $\\theta$，令 $P_2$ 为三种双测量协议全部结果的最大概率，则 $P_2=(1+\\max\\{|\\cos\\theta|,|\\cos(2\\theta)|\\})/4$，$H^{(2)}_\\infty=1-\\log_2\\max\\{\\cos^2(\\theta/2),\\sin^2(\\theta/2),\\cos^2\\theta,\\sin^2\\theta\\}$。当 $2\\cos\\theta(1-\\cos\\theta)>0$ 时，最小熵至多 $\\log_2(8/3)$，取等当且仅当 $\\cos\\theta=1/2$。一整周期的正违背取等角恰为 $\\pi/3,5\\pi/3$。",
+      "title": "等角旋转双时刻最小熵的精确公式和取等角"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-015149-0290-EqualRotationTwoTimeEntropy",
+  "review_scope": {
+    "boundary_cases": "The all-angle probability and entropy formulas include zero and every multiple of pi. The certified maximum statement uses the strict positive-excess condition, as the source does.",
+    "correspondence": {
+      "conclusion": "For every real angle $\\theta$, let $P_2$ be the maximum over every outcome and all three two-measurement protocols. Then $P_2=(1+\\max\\{|\\cos\\theta|,|\\cos(2\\theta)|\\})/4$ and $H^{(2)}_\\infty=1-\\log_2\\max\\{\\cos^2(\\theta/2),\\sin^2(\\theta/2),\\cos^2\\theta,\\sin^2\\theta\\}$. Whenever $2\\cos\\theta(1-\\cos\\theta)>0$, the entropy is at most $\\log_2(8/3)$ with equality if and only if $\\cos\\theta=1/2$. In one full period the positive-violation equality angles are exactly $\\pi/3,5\\pi/3$.",
+      "correspondence": "Finite maximum over Boolean pair outcomes and the three pair contexts matches the stated definition of two-time min-entropy. The half-angle and double-angle identities give the exact displayed maximum. The target quantifies the maximum entropy over the full positive-violation range, with exact equality and period endpoints.",
+      "definitions": "The maximally mixed qubit and equal y-axis rotations are the same model as in Section V.A. Each probability comes from the corresponding two-act measurement context. The entropy uses the negative base-two logarithm of the maximum of all twelve pair probabilities. The optimality assertion is restricted to positive LGI violation.",
+      "hypotheses": "The maximally mixed qubit and equal y-axis rotations are the same model as in Section V.A. Each probability comes from the corresponding two-act measurement context. The entropy uses the negative base-two logarithm of the maximum of all twelve pair probabilities. The optimality assertion is restricted to positive LGI violation.",
+      "reviewer": "site-review-1L-Nug5_oe_9QLERI72Q6EfB6_OIgj7vYxxjFgH7Nts",
+      "scope": "Page 8, Section V.C, displayed two-time min-entropy and maximum paragraph",
+      "source_statement": "For every real angle $\\theta$, let $P_2$ be the maximum over every outcome and all three two-measurement protocols. Then $P_2=(1+\\max\\{|\\cos\\theta|,|\\cos(2\\theta)|\\})/4$ and $H^{(2)}_\\infty=1-\\log_2\\max\\{\\cos^2(\\theta/2),\\sin^2(\\theta/2),\\cos^2\\theta,\\sin^2\\theta\\}$. Whenever $2\\cos\\theta(1-\\cos\\theta)>0$, the entropy is at most $\\log_2(8/3)$ with equality if and only if $\\cos\\theta=1/2$. In one full period the positive-violation equality angles are exactly $\\pi/3,5\\pi/3$."
+    },
+    "dependencies": "Finite Boolean sums and real trigonometric and logarithmic functions from Mathlib. All probability definitions are included in the standalone target.",
+    "domains": "The maximally mixed qubit and equal y-axis rotations are the same model as in Section V.A. Each probability comes from the corresponding two-act measurement context. The entropy uses the negative base-two logarithm of the maximum of all twelve pair probabilities. The optimality assertion is restricted to positive LGI violation.",
+    "nonvacuity": "At theta pi over three the adjacent and outer absolute correlations both equal one half, so the largest pair probability is three eighths and the entropy is log base two of eight thirds.",
+    "preparer": "site-publication-9aaa532c33e6e6cca3031d6671686a2c25041825",
+    "reviewer": "site-review-1L-Nug5_oe_9QLERI72Q6EfB6_OIgj7vYxxjFgH7Nts",
+    "source_sha256": "4a369a55bce0cc06209c1590ddc807a001163e812f12b0759cd37296b95b0f5c",
+    "target_digest": "dacde3ad1e8e15aaca461b09a5a83c782344b066bb60ea52be0cfa964e85c542"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesco Carli",
+      "Dario Melegari",
+      "Paolo Solinas"
+    ],
+    "locator": "Page 8, Section V.C, displayed two-time min-entropy and maximum paragraph",
+    "path": "README.md",
+    "prior_credit": "Nath, Saha, Home and Sinha give the earlier tight two-time bound and Carli, Melegari and Solinas compare it with their three-time scheme. The CSD Lean4 prior work has correlations and the LGI value. The present independent proof computes the maximum of the twelve probabilities and proves the sharp scalar minimum and all equality angles.",
+    "revision": "9aaa532c33e6e6cca3031d6671686a2c25041825",
+    "sha256": "4a369a55bce0cc06209c1590ddc807a001163e812f12b0759cd37296b95b0f5c"
+  },
+  "source_digest": "4a369a55bce0cc06209c1590ddc807a001163e812f12b0759cd37296b95b0f5c",
+  "sources": {
+    "README.md": {
+      "sha256": "4a369a55bce0cc06209c1590ddc807a001163e812f12b0759cd37296b95b0f5c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix\n\nnoncomputable def tt_optimalGuess (v : ℝ) : ℝ := (1 + Real.sqrt (1 - 4*v))^2 / 8\n\nabbrev tt_V3 := Fin 3 → ℝ\nabbrev tt_R3 := Matrix (Fin 3) (Fin 3) ℝ\n\nnoncomputable def tt_normSq (v : tt_V3) : ℝ := v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2\n\nnoncomputable def tt_dot3 (v w : tt_V3) : ℝ := v 0*w 0 + v 1*w 1 + v 2*w 2\n\nnoncomputable def tt_transverseDot (v w : tt_V3) : ℝ := v 0*w 0 + v 1*w 1\n\nstructure tt_Experiment where\n  n : tt_V3\n  R : tt_R3\n  w : tt_V3\n  a : ℝ\n  b : ℝ\n\nnoncomputable def tt_Valid (E : tt_Experiment) : Prop :=\n  tt_normSq E.n ≤ 1 ∧ E.R.transpose * E.R = 1 ∧ E.R.det = 1 ∧\n  tt_normSq E.w = 1 ∧ 0 ≤ E.b ∧ |E.a| + E.b ≤ 1\n\nnoncomputable def tt_u (E : tt_Experiment) : tt_V3 := fun i => E.R i 2\n\nnoncomputable def tt_t (E : tt_Experiment) : tt_V3 := fun i => E.R i 0 * E.n 0 + E.R i 1 * E.n 1\n\nnoncomputable def tt_r (E : tt_Experiment) : tt_V3 := fun i => tt_t E i + E.n 2 * tt_u E i\n\nnoncomputable def tt_sign (s : Bool) : ℝ := if s then 1 else -1\n\nnoncomputable def tt_p1 (E : tt_Experiment) (s : Bool) : ℝ := (1 + tt_sign s * E.n 2)/2\n\nnoncomputable def tt_p2 (E : tt_Experiment) (s : Bool) : ℝ := (1 + tt_sign s * tt_r E 2)/2\n\nnoncomputable def tt_p3 (E : tt_Experiment) (s : Bool) : ℝ := (1 + tt_sign s * E.a + tt_sign s * E.b * tt_dot3 E.w (tt_r E))/2\n\nnoncomputable def tt_transition12 (E : tt_Experiment) (s₁ s₂ : Bool) : ℝ := (1 + tt_sign s₁*tt_sign s₂*tt_u E 2)/2\n\nnoncomputable def tt_transition23 (E : tt_Experiment) (s₂ s₃ : Bool) : ℝ := (1 + tt_sign s₃*E.a + tt_sign s₂*tt_sign s₃*E.b*E.w 2)/2\n\nnoncomputable def tt_p12 (E : tt_Experiment) (s₁ s₂ : Bool) : ℝ := tt_p1 E s₁ * tt_transition12 E s₁ s₂\n\nnoncomputable def tt_p23 (E : tt_Experiment) (s₂ s₃ : Bool) : ℝ := tt_p2 E s₂ * tt_transition23 E s₂ s₃\n\nnoncomputable def tt_p123 (E : tt_Experiment) (s₁ s₂ s₃ : Bool) : ℝ := tt_p12 E s₁ s₂ * tt_transition23 E s₂ s₃\n\nnoncomputable def tt_p13 (E : tt_Experiment) (s₁ s₃ : Bool) : ℝ :=\n  tt_p1 E s₁ * (1 + tt_sign s₃ * E.a + tt_sign s₁ * tt_sign s₃ * E.b * tt_dot3 E.w (tt_u E))/2\n\nnoncomputable def tt_A (E : tt_Experiment) : Prop := ∀ s₃ : Bool, (∑ s₂ : Bool, tt_p23 E s₂ s₃) = tt_p3 E s₃\n\nnoncomputable def tt_B (E : tt_Experiment) : Prop := ∀ s₂ s₃ : Bool, (∑ s₁ : Bool, tt_p123 E s₁ s₂ s₃) = tt_p23 E s₂ s₃\n\nnoncomputable def tt_D (E : tt_Experiment) : Prop := ∀ s₃ : Bool, (∑ s₁ : Bool, tt_p13 E s₁ s₃) = tt_p3 E s₃\n\nnoncomputable def tt_delta (E : tt_Experiment) (s₁ s₃ : Bool) : ℝ := (∑ s₂ : Bool, tt_p123 E s₁ s₂ s₃) - tt_p13 E s₁ s₃\n\nnoncomputable def tt_violation (E : tt_Experiment) : ℝ :=\n  max (max |tt_delta E false false| |tt_delta E false true|) (max |tt_delta E true false| |tt_delta E true true|)\n\nabbrev tt_String3 := Bool × Bool × Bool\n\nnoncomputable def tt_probability (E : tt_Experiment) (s : tt_String3) : ℝ := tt_p123 E s.1 s.2.1 s.2.2\n\nnoncomputable def tt_guess (E : tt_Experiment) : ℝ :=\n  Finset.univ.sup' (by simp : (Finset.univ : Finset tt_String3).Nonempty) (tt_probability E)\n\nnoncomputable def tt_minimumEntropy (E : tt_Experiment) : ℝ := -Real.log (tt_guess E)/Real.log 2\n\nnoncomputable def tt_entropyBound (v : ℝ) : ℝ := -Real.log (tt_optimalGuess v)/Real.log 2\n\nnoncomputable def tt_angleModel (θ : ℝ) : tt_Experiment :=\n  let c := Real.cos θ\n  let s := Real.sin θ\n  { n := 0\n    R := !![c,0,s; 0,1,0; -s,0,c]\n    w := ![-s,0,c]\n    a := 0\n    b := 1 }\n\nnoncomputable def tt_pairNSIT (E : tt_Experiment) : Prop :=\n  (∀ b, (∑ a : Bool,tt_p12 E a b)=tt_p2 E b) ∧\n  (∀ c, (∑ a : Bool,tt_p13 E a c)=tt_p3 E c) ∧\n  (∀ c, (∑ b : Bool,tt_p23 E b c)=tt_p3 E c)\n\nnoncomputable def tt_corr (p : Bool → Bool → ℝ) : ℝ :=\n  ∑ a : Bool, ∑ b : Bool, tt_sign a * tt_sign b * p a b\n\nnoncomputable def tt_rawLGI (θ : ℝ) : ℝ :=\n  let E := tt_angleModel θ\n  tt_corr (tt_p12 E) + tt_corr (tt_p23 E) - tt_corr (tt_p13 E)\n\nnoncomputable def tt_pairMaximum (p : Bool → Bool → ℝ) : ℝ :=\n  Finset.univ.sup' (by simp : (Finset.univ : Finset (Bool × Bool)).Nonempty)\n    (fun x => p x.1 x.2)\n\nnoncomputable def tt_modelTwoGuess (θ : ℝ) : ℝ :=\n  let E := tt_angleModel θ\n  max (max (tt_pairMaximum (tt_p12 E)) (tt_pairMaximum (tt_p23 E)))\n    (tt_pairMaximum (tt_p13 E))\n\nnoncomputable def tt_modelTwoEntropy (θ : ℝ) : ℝ :=\n  -Real.log (tt_modelTwoGuess θ) / Real.log 2\n\nnoncomputable def tt_modelTwoCosMax (θ : ℝ) : ℝ :=\n  max (max ((Real.cos (θ/2))^2) ((Real.sin (θ/2))^2))\n    (max ((Real.cos θ)^2) ((Real.sin θ)^2))\n\ndef wishpool_target_prop : Prop :=\n  (∀ θ : ℝ, tt_modelTwoGuess θ = (1 + max |Real.cos θ| |Real.cos (2*θ)|)/4 ∧\n    tt_modelTwoEntropy θ = 1 - Real.log (tt_modelTwoCosMax θ)/Real.log 2) ∧\n  (∀ θ : ℝ, 0 < 2*Real.cos θ*(1-Real.cos θ) →\n    tt_modelTwoEntropy θ ≤ Real.log (8/3)/Real.log 2 ∧\n    (tt_modelTwoEntropy θ = Real.log (8/3)/Real.log 2 ↔ Real.cos θ = 1/2)) ∧\n  (∀ θ : ℝ, 0 ≤ θ → θ ≤ 2*Real.pi →\n    (tt_modelTwoEntropy θ = Real.log (8/3)/Real.log 2 ∧ 0 < 2*Real.cos θ*(1-Real.cos θ) ↔\n      θ = Real.pi/3 ∨ θ = 5*Real.pi/3))\n",
+    "state": "preparing",
+    "target_digest": "dacde3ad1e8e15aaca461b09a5a83c782344b066bb60ea52be0cfa964e85c542"
+  },
+  "target_id": "proposition"
+}

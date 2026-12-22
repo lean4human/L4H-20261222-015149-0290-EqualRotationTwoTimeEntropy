@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At angle zero the largest probability is one half and the entropy is one bit. When the cosine is minus one half the entropy also reaches log base two of eight thirds, but the excess is negative there, which is why the restriction is needed. Toward the ends of the violating intervals the entropy tends to one bit.",
+      "clause": "equalRotationTwoTimeEntropy",
+      "conclusion": "The largest probability is one quarter of one plus the larger absolute cosine of the angle and of twice the angle. The entropy is one minus the base-two logarithm of the largest squared half-angle or full-angle cosine or sine, and under positive excess it is at most log base two of eight thirds, with equality exactly at cosine one half.",
+      "definitions": "The guessing probability is the largest probability over the four outcomes of each of the three pair protocols, in the Bloch model of point 2, and the entropy is its negative base-two logarithm. This is the reading under which the displayed formula of the paper combines the adjacent and outer pairs.",
+      "dependencies": "Only Mathlib finite sups over Boolean pairs, the real logarithm, cosine, sine and max. The file elaborates with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 without messages, and I proved the target, with the scalar core by nlinarith.",
+      "hypotheses": "The second part assumes a strictly positive raw excess, the region where the Leggett-Garg inequality is violated and the two-time protocol certifies randomness. The source states its maximum only within that region.",
+      "nonvacuity": "At pi over three the raw excess is one half, both absolute cosines are one half, the largest probability is three eighths and the entropy is log base two of eight thirds, so the hypothesis and the equality case are both attained.",
+      "quantifiers": "The probability and entropy identities hold for every real angle. The bound and its equality condition hold for every angle with positive raw excess, and the angle classification is over the closed interval from zero to two pi, matching the source.",
+      "scope_and_credit": "The clause covers the two-time min-entropy paragraph of Section V C. It credits Carli, Melegari and Solinas, the earlier tight two-time bound of Nath, Saha, Home and Sinha in their Theorem 1, and the CSD Lean4 correlation theorems.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2702e8ead935dd96133da92e575ccc305244ac0e2e251496ff9ba4515e57dcce",
+  "repository": "lean4human/L4H-20261222-015149-0290-EqualRotationTwoTimeEntropy",
+  "reviewer_operation": "site-review-1L-Nug5_oe_9QLERI72Q6EfB6_OIgj7vYxxjFgH7Nts",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source passage is the displayed two-time min-entropy of Section V C and the following sentence giving its maximum on the Leggett-Garg violating region and the two angles where it is attained. The clause states the largest pair probability and the entropy formula for every angle, the sharp bound with its equality condition under positive violation, and the equality angles on the period, so the passage is covered.",
+  "source_digest": "4a369a55bce0cc06209c1590ddc807a001163e812f12b0759cd37296b95b0f5c",
+  "target_id": "proposition"
+}
