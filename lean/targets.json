@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "dacde3ad1e8e15aaca461b09a5a83c782344b066bb60ea52be0cfa964e85c542",
-      "source": {
-        "revision": "9aaa532c33e6e6cca3031d6671686a2c25041825",
-        "path": "README.md",
-        "sha256": "4a369a55bce0cc06209c1590ddc807a001163e812f12b0759cd37296b95b0f5c",
-        "authors": [
-          "Francesco Carli",
-          "Dario Melegari",
-          "Paolo Solinas"
-        ],
-        "locator": "Page 8, Section V.C, displayed two-time min-entropy and maximum paragraph",
-        "prior_credit": "Nath, Saha, Home and Sinha give the earlier tight two-time bound and Carli, Melegari and Solinas compare it with their three-time scheme. The CSD Lean4 prior work has correlations and the LGI value. The present independent proof computes the maximum of the twelve probabilities and proves the sharp scalar minimum and all equality angles."
-      },
       "reading": {
         "en": {
           "statement": "For every real angle $\\theta$, let $P_2$ be the maximum over every outcome and all three two-measurement protocols. Then $P_2=(1+\\max\\{|\\cos\\theta|,|\\cos(2\\theta)|\\})/4$ and $H^{(2)}_\\infty=1-\\log_2\\max\\{\\cos^2(\\theta/2),\\sin^2(\\theta/2),\\cos^2\\theta,\\sin^2\\theta\\}$. Whenever $2\\cos\\theta(1-\\cos\\theta)>0$, the entropy is at most $\\log_2(8/3)$ with equality if and only if $\\cos\\theta=1/2$. In one full period the positive-violation equality angles are exactly $\\pi/3,5\\pi/3$.",
@@ -37,7 +23,45 @@
           "title": "等角旋转双时刻最小熵的精确公式和取等角",
           "value": "逐项核验原文同角旋转模型的精确概率及熵。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The all-angle probability and entropy formulas include zero and every multiple of pi. The certified maximum statement uses the strict positive-excess condition, as the source does.",
+        "correspondence": {
+          "conclusion": "For every real angle $\\theta$, let $P_2$ be the maximum over every outcome and all three two-measurement protocols. Then $P_2=(1+\\max\\{|\\cos\\theta|,|\\cos(2\\theta)|\\})/4$ and $H^{(2)}_\\infty=1-\\log_2\\max\\{\\cos^2(\\theta/2),\\sin^2(\\theta/2),\\cos^2\\theta,\\sin^2\\theta\\}$. Whenever $2\\cos\\theta(1-\\cos\\theta)>0$, the entropy is at most $\\log_2(8/3)$ with equality if and only if $\\cos\\theta=1/2$. In one full period the positive-violation equality angles are exactly $\\pi/3,5\\pi/3$.",
+          "correspondence": "Finite maximum over Boolean pair outcomes and the three pair contexts matches the stated definition of two-time min-entropy. The half-angle and double-angle identities give the exact displayed maximum. The target quantifies the maximum entropy over the full positive-violation range, with exact equality and period endpoints.",
+          "definitions": "The maximally mixed qubit and equal y-axis rotations are the same model as in Section V.A. Each probability comes from the corresponding two-act measurement context. The entropy uses the negative base-two logarithm of the maximum of all twelve pair probabilities. The optimality assertion is restricted to positive LGI violation.",
+          "hypotheses": "The maximally mixed qubit and equal y-axis rotations are the same model as in Section V.A. Each probability comes from the corresponding two-act measurement context. The entropy uses the negative base-two logarithm of the maximum of all twelve pair probabilities. The optimality assertion is restricted to positive LGI violation.",
+          "reviewer": "site-review-1L-Nug5_oe_9QLERI72Q6EfB6_OIgj7vYxxjFgH7Nts",
+          "scope": "Page 8, Section V.C, displayed two-time min-entropy and maximum paragraph",
+          "source_statement": "For every real angle $\\theta$, let $P_2$ be the maximum over every outcome and all three two-measurement protocols. Then $P_2=(1+\\max\\{|\\cos\\theta|,|\\cos(2\\theta)|\\})/4$ and $H^{(2)}_\\infty=1-\\log_2\\max\\{\\cos^2(\\theta/2),\\sin^2(\\theta/2),\\cos^2\\theta,\\sin^2\\theta\\}$. Whenever $2\\cos\\theta(1-\\cos\\theta)>0$, the entropy is at most $\\log_2(8/3)$ with equality if and only if $\\cos\\theta=1/2$. In one full period the positive-violation equality angles are exactly $\\pi/3,5\\pi/3$."
+        },
+        "dependencies": "Finite Boolean sums and real trigonometric and logarithmic functions from Mathlib. All probability definitions are included in the standalone target.",
+        "domains": "The maximally mixed qubit and equal y-axis rotations are the same model as in Section V.A. Each probability comes from the corresponding two-act measurement context. The entropy uses the negative base-two logarithm of the maximum of all twelve pair probabilities. The optimality assertion is restricted to positive LGI violation.",
+        "evidence": {
+          "audit_sha256": "d20c46b8260c59af80ba56b004d00b1a99eeafdcd71b897b5854e832cc9b7eaf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2702e8ead935dd96133da92e575ccc305244ac0e2e251496ff9ba4515e57dcce"
+        },
+        "nonvacuity": "At theta pi over three the adjacent and outer absolute correlations both equal one half, so the largest pair probability is three eighths and the entropy is log base two of eight thirds.",
+        "preparer": "site-publication-9aaa532c33e6e6cca3031d6671686a2c25041825",
+        "reviewer": "site-review-1L-Nug5_oe_9QLERI72Q6EfB6_OIgj7vYxxjFgH7Nts",
+        "source_sha256": "4a369a55bce0cc06209c1590ddc807a001163e812f12b0759cd37296b95b0f5c",
+        "target_digest": "dacde3ad1e8e15aaca461b09a5a83c782344b066bb60ea52be0cfa964e85c542"
+      },
+      "source": {
+        "authors": [
+          "Francesco Carli",
+          "Dario Melegari",
+          "Paolo Solinas"
+        ],
+        "locator": "Page 8, Section V.C, displayed two-time min-entropy and maximum paragraph",
+        "path": "README.md",
+        "prior_credit": "Nath, Saha, Home and Sinha give the earlier tight two-time bound and Carli, Melegari and Solinas compare it with their three-time scheme. The CSD Lean4 prior work has correlations and the LGI value. The present independent proof computes the maximum of the twelve probabilities and proves the sharp scalar minimum and all equality angles.",
+        "revision": "9aaa532c33e6e6cca3031d6671686a2c25041825",
+        "sha256": "4a369a55bce0cc06209c1590ddc807a001163e812f12b0759cd37296b95b0f5c"
+      },
+      "state": "ready",
+      "target_digest": "dacde3ad1e8e15aaca461b09a5a83c782344b066bb60ea52be0cfa964e85c542"
     }
   }
 }
