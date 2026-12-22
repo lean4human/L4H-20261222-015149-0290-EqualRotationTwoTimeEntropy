@@ -9,5 +9,35 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-015149-0290-EqualRotationTwoTimeEntropy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "dacde3ad1e8e15aaca461b09a5a83c782344b066bb60ea52be0cfa964e85c542",
+      "source": {
+        "revision": "9aaa532c33e6e6cca3031d6671686a2c25041825",
+        "path": "README.md",
+        "sha256": "4a369a55bce0cc06209c1590ddc807a001163e812f12b0759cd37296b95b0f5c",
+        "authors": [
+          "Francesco Carli",
+          "Dario Melegari",
+          "Paolo Solinas"
+        ],
+        "locator": "Page 8, Section V.C, displayed two-time min-entropy and maximum paragraph",
+        "prior_credit": "Nath, Saha, Home and Sinha give the earlier tight two-time bound and Carli, Melegari and Solinas compare it with their three-time scheme. The CSD Lean4 prior work has correlations and the LGI value. The present independent proof computes the maximum of the twelve probabilities and proves the sharp scalar minimum and all equality angles."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every real angle $\\theta$, let $P_2$ be the maximum over every outcome and all three two-measurement protocols. Then $P_2=(1+\\max\\{|\\cos\\theta|,|\\cos(2\\theta)|\\})/4$ and $H^{(2)}_\\infty=1-\\log_2\\max\\{\\cos^2(\\theta/2),\\sin^2(\\theta/2),\\cos^2\\theta,\\sin^2\\theta\\}$. Whenever $2\\cos\\theta(1-\\cos\\theta)>0$, the entropy is at most $\\log_2(8/3)$ with equality if and only if $\\cos\\theta=1/2$. In one full period the positive-violation equality angles are exactly $\\pi/3,5\\pi/3$.",
+          "title": "Exact equal-rotation two-time min-entropy and maximizers",
+          "value": "The source gives the actual model entropy and its sharp maximum over the LGI-certifying range. This explicitly compares all three probability tables, gives every equality angle and specializes the earlier protocol bound to the exact equal-rotation model."
+        },
+        "zh": {
+          "statement": "对任意实角 $\\theta$，令 $P_2$ 为三种双测量协议全部结果的最大概率，则 $P_2=(1+\\max\\{|\\cos\\theta|,|\\cos(2\\theta)|\\})/4$，$H^{(2)}_\\infty=1-\\log_2\\max\\{\\cos^2(\\theta/2),\\sin^2(\\theta/2),\\cos^2\\theta,\\sin^2\\theta\\}$。当 $2\\cos\\theta(1-\\cos\\theta)>0$ 时，最小熵至多 $\\log_2(8/3)$，取等当且仅当 $\\cos\\theta=1/2$。一整周期的正违背取等角恰为 $\\pi/3,5\\pi/3$。",
+          "title": "等角旋转双时刻最小熵的精确公式和取等角",
+          "value": "逐项核验原文同角旋转模型的精确概率及熵。"
+        }
+      }
+    }
+  }
 }
